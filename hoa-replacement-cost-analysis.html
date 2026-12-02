@@ -105,6 +105,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Arial,sans-se
 .faq summary{list-style:none;cursor:pointer;font-weight:800;font-size:14.5px;color:#0A2540;display:flex;justify-content:space-between;gap:10px}.faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:'+';color:#C98A12;font-weight:900}.faq details[open] summary:after{content:'\2013'}
 .faq p{font-size:14px;line-height:1.55;color:#44586c;font-weight:500;margin-top:8px}
+@media(min-width:900px){
+  body{padding-bottom:0}
+  .top-bar{font-size:13.5px;padding:11px 16px;line-height:1.35}
+  .nav{padding-left:max(24px,calc((100% - 1120px)/2));padding-right:max(24px,calc((100% - 1120px)/2))}
+  .nav .lg b{font-size:18px}.nav .ph{font-size:16px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:64px;align-content:start;padding:60px max(24px,calc((100% - 1120px)/2)) 68px}
+  .hero>*{grid-column:1;max-width:560px}
+  .hero .eye{font-size:13px}
+  .hero h1{font-size:46px;line-height:1.07;margin-top:14px}
+  .hero p{font-size:18px;line-height:1.55;margin-top:18px;max-width:50ch}
+  .hero .trust{justify-content:flex-start;gap:44px;margin-top:38px}
+  .hero .trust .t{flex:0 0 auto;text-align:left}.hero .trust .t b{font-size:32px}
+  .hero .card{grid-column:2;grid-row:1 / span 20;align-self:start;justify-self:end;width:100%;max-width:430px;margin-top:0;padding:22px 20px 20px}
+  .card h3{font-size:18px}
+  .car{padding:22px max(24px,calc((100% - 1120px)/2)) 26px}.car .row{gap:18px 40px}.car .row img{height:26px}
+  .info{padding:44px max(24px,calc((100% - 1120px)/2)) 48px}
+  .info .aud{max-width:70ch}.info .lead{font-size:16px;max-width:70ch}
+  .info .help{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px;max-width:860px}.info .help li{font-size:15px}
+  .xplain{padding:14px max(24px,calc((100% - 1120px)/2)) 12px}.xplain h2{font-size:22px}.xplain p{font-size:16px;max-width:72ch}
+  .faq{padding:12px max(24px,calc((100% - 1120px)/2)) 44px}.faq h2{font-size:22px}.faq details{max-width:860px}.faq summary{font-size:16px}.faq p{font-size:15px}
+  .sticky{left:auto;right:28px;bottom:28px;width:auto;border-radius:999px;padding:14px 24px;font-size:15px;gap:8px;box-shadow:0 12px 30px rgba(246,168,33,.45)}
+}
+
 </style>
 </head>
 <body>
