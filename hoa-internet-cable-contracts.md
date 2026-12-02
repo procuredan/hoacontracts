@@ -4,7 +4,7 @@
 
 **Most HOA boards don't catch this until a claim — or a renewal bill.** Get a free, board-ready review from a **licensed broker** — before renewal.
 
-**4,000+ communities served · $3B+ in coverage reviewed · 38 states · Licensed broker · Your info is never sold or shared.**
+**1,200+ associations insured · 38 states · Licensed broker · Your info is never sold or shared.**
 
 **Source:** https://hoacontracts.com/hoa-internet-cable-contracts · HOA Contracts · Free, no-obligation review · Call **(208) 361-4295**
 

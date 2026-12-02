@@ -4,7 +4,7 @@
 
 **Carriers are dropping HOAs and condo associations, and premiums keep climbing.** Don't let your board auto-renew into a worse, pricier policy. Get a free, board-ready review from a **licensed broker** — before renewal.
 
-**4,000+ communities served · $3B+ in coverage reviewed · 38 states · Licensed broker · Your info is never sold or shared.**
+**1,200+ associations insured · 38 states · Licensed broker · Your info is never sold or shared.**
 
 **Source:** https://hoacontracts.com/hoa-master-insurance-policies · HOA Contracts · Free, no-obligation review · Call **(208) 361-4295**
 
@@ -46,11 +46,7 @@ Carriers we access
 ![Liberty Mutual Insurance](/logos/image007.png)
 ![Nationwide Insurance](/logos/image008.png)
 
-***4,000+***Communities served
-
-***1M+***Units nationwide
-
-***$3B+***Coverage reviewed
+***1,200+***associations insured
 
 ***38***States served
 

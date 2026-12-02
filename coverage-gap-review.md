@@ -4,7 +4,7 @@
 
 **Carriers are dropping HOAs and condo associations, and premiums keep climbing.** Don't let your board auto-renew into a worse, pricier policy. Get a free, board-ready review from a **licensed broker** — before renewal.
 
-**4,000+ communities served · $3B+ in coverage reviewed · 38 states · Licensed broker · Your info is never sold or shared.**
+**1,200+ associations insured · 38 states · Licensed broker · Your info is never sold or shared.**
 
 **Source:** https://hoacontracts.com/coverage-gap-review · HOA Contracts · Free, no-obligation review · Call **(208) 361-4295**
 
@@ -19,7 +19,7 @@ We check every carrier to find your best fit
 
 ![Travelers](/logos/image001.png)![Zurich](/logos/image004.png)![Cincinnati](/logos/image005.png)![EMC](/logos/image006.png)![Liberty Mutual](/logos/image007.png)![Nationwide](/logos/image008.png)
 
-4,000+ properties · 1M+ units · 38 states
+1,200+ associations insured · 38 states
 
 Coverage Gap Review
 
@@ -55,17 +55,9 @@ Takes about 60 seconds — or call [**(208) 361-4295**](tel:12083614295) and ski
 
 4
 
-## 4,000+
+## 1,200+
 
-Properties Through Industry Relationships
-
-## 1M+
-
-Units Nationwide
-
-## $3B+
-
-Vendor Negotiations
+associations insured
 
 ## 38
 

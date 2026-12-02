@@ -4,7 +4,7 @@
 
 **Arizona HOA and condo carriers are tightening fast — boards that wait get fewer options and higher bills at renewal.** Get a free, board-ready review from a **licensed broker** — before renewal.
 
-**4,000+ communities served · $3B+ in coverage reviewed · 38 states · Licensed broker · Your info is never sold or shared.**
+**1,200+ associations insured · 38 states · Licensed broker · Your info is never sold or shared.**
 
 **Source:** https://hoacontracts.com/arizona-hoa-insurance · HOA Contracts · Free, no-obligation review · Call **(208) 361-4295**
 

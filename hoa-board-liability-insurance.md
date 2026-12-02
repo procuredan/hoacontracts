@@ -4,7 +4,7 @@
 
 **Carriers are dropping HOAs and condo associations, and premiums keep climbing.** Don't let your board auto-renew into a worse, pricier policy. Get a free, board-ready review from a **licensed broker** — before renewal.
 
-**4,000+ communities served · $3B+ in coverage reviewed · 38 states · Licensed broker · Your info is never sold or shared.**
+**1,200+ associations insured · 38 states · Licensed broker · Your info is never sold or shared.**
 
 **Source:** https://hoacontracts.com/hoa-board-liability-insurance · HOA Contracts · Free, no-obligation review · Call **(208) 361-4295**
 
@@ -37,17 +37,9 @@ Licensed insurance broker
 - Condo & HOA board of directors liability
 - Premium increases & carrier non-renewals
 
-## 4,000+
+## 1,200+
 
-Properties Through Industry Relationships
-
-## 1M+
-
-Units Nationwide
-
-## $3B+
-
-Vendor Negotiations
+associations insured
 
 ## 38
 
