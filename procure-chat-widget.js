@@ -42,7 +42,11 @@
       'display:none;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;',
       'box-shadow:0 24px 60px rgba(7,37,61,.34);font:400 15px/1.5 Inter,system-ui,sans-serif;color:'+C.text+';}',
     '.pmcw-panel.pmcw-open{display:flex;}',
-    '@media(max-width:520px){.pmcw-panel{right:8px;left:8px;bottom:8px;width:auto;max-width:none;}}',
+    '@media(max-width:520px){',
+      '.pmcw-panel{right:0;left:0;top:0;bottom:auto;width:auto;max-width:none;height:100vh;height:100dvh;border-radius:0;}',
+      '.pmcw-wrap{height:auto;flex:1 1 auto;min-height:0;}',
+      '.pmcw-head{padding:12px 14px;}.pmcw-head p{display:none;}',
+    '}',
     '.pmcw-head{background:linear-gradient(160deg,'+C.navy+' 0%,'+C.navyDark+' 100%);color:#fff;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}',
     '.pmcw-head h3{margin:0;font:800 15.5px/1.2 Inter,sans-serif;}',
     '.pmcw-head p{margin:2px 0 0;font-size:12px;color:#CBD6E4;}',
@@ -58,7 +62,7 @@
     '@keyframes pmcw-bounce{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}',
     '.pmcw-foot{flex:0 0 auto;border-top:1px solid '+C.line+';padding:10px 12px 12px;}',
     '.pmcw-inputrow{display:flex;gap:8px;align-items:flex-end;}',
-    '.pmcw-inputrow textarea{flex:1;border:1.5px solid '+C.line+';border-radius:12px;padding:10px 12px;font:400 14.5px Inter,sans-serif;color:'+C.text+';resize:none;height:42px;max-height:92px;}',
+    '.pmcw-inputrow textarea{flex:1;border:1.5px solid '+C.line+';border-radius:12px;padding:10px 12px;font:400 16px Inter,sans-serif;color:'+C.text+';resize:none;height:42px;max-height:92px;}',
     '.pmcw-inputrow textarea:focus{outline:none;border-color:'+C.gold+';box-shadow:0 0 0 3px rgba(246,168,33,.16);}',
     '.pmcw-inputrow button{flex:0 0 auto;background:'+C.gold+';color:'+C.navy+';border:none;border-radius:12px;padding:0 16px;height:42px;font:900 14px Inter,sans-serif;cursor:pointer;}',
     '.pmcw-inputrow button:disabled{opacity:.5;cursor:default;}',
@@ -106,6 +110,7 @@
     panel.querySelector('.pmcw-x').addEventListener('click', close);
     var go = document.getElementById('pmcw-go'), inp = document.getElementById('pmcw-in');
     go.addEventListener('click', sendUser);
+    go.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the keyboard up: Send must not steal focus from the input
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendUser(); } });
     inp.addEventListener('input', function () { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 92) + 'px'; });
   }
@@ -125,9 +130,8 @@
   }
   function setBusy(b) {
     state.busy = b;
-    var go = document.getElementById('pmcw-go'), inp = document.getElementById('pmcw-in');
-    if (go) go.disabled = b; if (inp) inp.disabled = b;
-    if (!b && inp) inp.focus();
+    var go = document.getElementById('pmcw-go');
+    if (go) go.disabled = b;                 // block double-send via the button; never disable the input (keeps the keyboard up), never blur/focus from code
   }
   function lockInput() {
     var foot = panel.querySelector('.pmcw-foot');
@@ -246,6 +250,39 @@
       });
   }
 
+  // ---- mobile fit: size + place the panel inside visualViewport; keep newest message in view ----
+  function scrollDown() { var t = document.getElementById('pmcw-thread'); if (t) t.scrollTop = t.scrollHeight; }
+  function isSheet() { return window.innerWidth <= 520; }
+  function fitPanel() {
+    if (!panel.classList.contains('pmcw-open')) return;
+    if (!isSheet()) {                                   // desktop: let the stylesheet govern
+      panel.style.top = panel.style.bottom = panel.style.left = panel.style.right = panel.style.width = panel.style.height = '';
+      return;
+    }
+    var vv = window.visualViewport;
+    panel.style.left = '0'; panel.style.right = '0'; panel.style.width = 'auto'; panel.style.bottom = 'auto';
+    if (vv) { panel.style.top = vv.offsetTop + 'px'; panel.style.height = vv.height + 'px'; }   // above the keyboard, below the browser bar
+    else { panel.style.top = '0'; panel.style.height = ''; }                                    // CSS 100dvh/100vh fallback
+    scrollDown();
+  }
+  function bindVV() {
+    window.addEventListener('resize', fitPanel);
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', fitPanel); window.visualViewport.addEventListener('scroll', fitPanel); }
+  }
+  function unbindVV() {
+    window.removeEventListener('resize', fitPanel);
+    if (window.visualViewport) { window.visualViewport.removeEventListener('resize', fitPanel); window.visualViewport.removeEventListener('scroll', fitPanel); }
+  }
+  var savedScroll = 0;
+  function lockPage() {                                 // freeze the page behind the sheet (phones only)
+    if (!isSheet()) return;
+    savedScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var b = document.body; b.style.position = 'fixed'; b.style.top = (-savedScroll) + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%';
+  }
+  function unlockPage() {
+    var b = document.body;
+    if (b.style.position === 'fixed') { b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.width = ''; window.scrollTo(0, savedScroll); }
+  }
   function open() {
     mount();
     if (!state.opened) {
@@ -255,10 +292,17 @@
       ga('chat_open', { site: CONFIG.SITE });
       fetchTurn();                       // empty messages → engine returns the opener
     }
+    lockPage();
     panel.classList.add('pmcw-open'); btn.style.display = 'none';
+    bindVV(); fitPanel();
     var inp = document.getElementById('pmcw-in'); if (inp) inp.focus();
   }
-  function close() { clearTimeout(state.checkTimer); panel.classList.remove('pmcw-open'); btn.style.display = ''; }
+  function close() {
+    unbindVV(); clearTimeout(state.checkTimer);
+    panel.classList.remove('pmcw-open'); btn.style.display = '';
+    panel.style.top = panel.style.bottom = panel.style.left = panel.style.right = panel.style.width = panel.style.height = '';   // clear inline sizing
+    unlockPage();
+  }
 
   btn.addEventListener('click', open);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('pmcw-open')) close(); });
