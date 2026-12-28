@@ -117,12 +117,12 @@ November 15, 2025
 
 Cost Control
 
-## [Why HOA Insurance Costs Are Rising — And What Boards Can Do](/hoa-insurance-cost-increases.html)
+## [How Much Does HOA Insurance Cost — and Why Are Premiums Rising?](/hoa-insurance-cost)
 
 What's driving HOA and condo insurance premium increases, and the practical steps boards can take to control costs before renewal.
 
 November 1, 2025
-[Read more →](/hoa-insurance-cost-increases.html)
+[Read more →](/hoa-insurance-cost)
 
 Carrier Markets
 
